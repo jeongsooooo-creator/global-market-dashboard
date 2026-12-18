@@ -2,6 +2,27 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101720"><title>글로벌 시장 한눈에</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1018;--card:#121b27;--line:#273548;--muted:#a6b5c7;--accent:#65d8bf}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf4fb;font:15px system-ui,-apple-system,sans-serif}header{max-width:1800px;margin:auto;padding:18px 22px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font-size:24px;margin:0}header p{color:var(--muted);margin:4px 0 0}#clock{color:var(--accent);font-weight:700;font-size:17px}nav{display:flex;gap:8px;flex-wrap:wrap;max-width:1800px;margin:auto;padding:0 22px 13px}nav a{color:#dce9f5;text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:7px 13px;background:var(--card)}main{max-width:1800px;padding:0 22px 25px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px}.left,.right{display:grid;align-content:start;gap:14px}.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}.panel h2{font-size:16px;margin:0;padding:12px 14px;border-bottom:1px solid var(--line)}.charts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:10px}.chart{height:180px;min-width:0;background:#101721;border-radius:7px;overflow:hidden}.widget{height:100%;width:100%}.heat{height:510px}.news,.calendar{height:460px}.note{color:var(--muted);font-size:12px;line-height:1.6;margin:0;padding:11px 14px}.tradingview-widget-copyright{font-size:10px;line-height:20px;text-align:center;color:#b6c8d9}.tradingview-widget-copyright a{color:#9bded4}footer{max-width:1800px;margin:auto;padding:0 22px 20px;color:var(--muted);font-size:12px;line-height:1.7}footer a{color:#9bded4}@media(max-width:1100px){main{grid-template-columns:1fr}.right{grid-template-columns:1fr 1fr}.charts{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){header{padding:14px 12px 10px}h1{font-size:20px}header p{font-size:12px}#clock{font-size:14px}nav{padding:0 12px 10px}nav a{font-size:13px}main{padding:0 10px 20px;gap:10px}.charts{gap:7px;padding:7px}.chart{height:145px}.right{grid-template-columns:1fr}.heat{height:380px}.news,.calendar{height:430px}footer{padding:0 12px 20px}}
+
+/* PC 첫 화면에서 차트, 히트맵과 두 보조 패널을 함께 표시 */
+@media (min-width:1101px) and (min-height:650px){
+ body{height:100vh;height:100dvh;display:flex;flex-direction:column}
+ header{width:100%;flex:none;padding:10px 22px 4px}
+ header p{margin:1px 0 0;font-size:12px}
+ h1{font-size:21px}
+ nav{width:100%;flex:none;padding:0 22px 6px;gap:6px}
+ nav a{padding:4px 11px;font-size:12px}
+ main{width:100%;flex:1;min-height:0;padding:0 22px 6px;gap:10px}
+ .left,.right{min-height:0;align-content:stretch;gap:8px}
+ .left{grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+ .right{grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+ .panel{min-height:0;display:flex;flex-direction:column}
+ .panel h2{flex:none;font-size:14px;padding:6px 10px}
+ .charts{flex:1;min-height:0;grid-template-rows:repeat(2,minmax(0,1fr));gap:6px;padding:6px}
+ .chart{height:auto;min-height:0}
+ .heat,.news,.calendar{height:auto;flex:1;min-height:0}
+ .note{flex:none;font-size:10px;line-height:1.25;padding:3px 8px}
+ footer{width:100%;flex:none;font-size:10px;line-height:1.2;padding:0 22px 5px}
+}
 </style></head><body><header><div><h1>글로벌 시장 한눈에</h1><p>미국 증시와 주요 자산을 살펴보는 대시보드</p></div><div id="clock" aria-label="한국 시간"></div></header><nav aria-label="화면 이동"><a href="#charts">주요 차트</a><a href="#heatmap">미국 주식 히트맵</a><a href="#news">시장 뉴스</a><a href="#calendar">경제 일정</a></nav><main><div class="left"><section class="panel" id="charts"><h2>주요 시장 차트</h2><div class="charts" id="chart-grid"></div><p class="note">ETF는 지수나 금리 자체가 아니라 관련 상품입니다. 특히 채권 ETF 가격은 금리와 다르게 움직이며 VIXY는 VIX 자체가 아닌 선물 ETF입니다. 일부 시세는 지연될 수 있습니다.</p></section><section class="panel" id="heatmap"><h2>미국 주식 히트맵</h2><div id="heat-widget" class="heat"></div><p class="note">색상은 위젯에 표시된 기간의 등락을 나타냅니다. 자세한 기준은 위젯에서 확인하세요.</p></section></div><aside class="right"><section class="panel" id="news"><h2>시장 뉴스</h2><div id="news-widget" class="news"></div></section><section class="panel" id="calendar"><h2>경제 일정</h2><div id="calendar-widget" class="calendar"></div><p class="note">발표 시간과 수치는 위젯에서 확인하세요. 일정은 변경될 수 있습니다.</p></section></aside></main><footer>데이터 및 위젯: <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView</a> · 시세는 거래소 및 상품에 따라 지연되거나 이용이 제한될 수 있습니다. 투자 판단 전 원자료를 확인하세요.</footer>
 <script>
 const clock=document.getElementById('clock');function tick(){clock.textContent=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'long',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date())+' · 한국 시간'}tick();setInterval(tick,1000);
